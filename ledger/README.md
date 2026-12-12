@@ -9,15 +9,20 @@ datos ficticios. No tiene servidor, base de datos ni dependencias.
 
 | # | Funcionalidad | Qué se puede hacer | Por qué está |
 |---|---|---|---|
-| 1 | **Inicio: cuánto puedo gastar hoy** | Ver patrimonio, ingresos, gastos y saldo sin asignar; el monto disponible para hoy se recalcula con cada gasto; flujo de caja de 6 meses con tooltip; gasto por categoría con anillo interactivo y barras contra lo asignado. | Es la pantalla que resume el valor del producto en 5 segundos: una respuesta concreta ("hoy puedes gastar $ X") en vez de solo tablas. |
+| 1 | **Resumen: cuánto puedo gastar hoy** | Ver patrimonio, ingresos, gastos y saldo sin asignar; alertas del plan y saldo de cada cuenta; el monto disponible para hoy se recalcula con cada gasto; flujo de caja de 6 meses con tooltip; gasto por categoría con anillo interactivo y barras contra lo asignado. | Es la pantalla que resume el valor del producto en 5 segundos: una respuesta concreta ("hoy puedes gastar $ X") en vez de solo tablas. |
 | 2 | **Registro de movimientos** | Crear, editar y borrar con "Deshacer"; atajos de gastos frecuentes (calculados del historial); la categoría se sugiere sola según las reglas; buscar y filtrar por tipo, categoría y mes. | Es el flujo de uso diario. Muestra validación de formularios, estados vacíos y retroalimentación inmediata. |
-| 3 | **Plan mensual por prioridades (N1–N7)** | Simular el ingreso con un control deslizante o escenarios ("bajan los ingresos 30 %", "llega un bono"); editar lo que pide cada categoría; ver cómo el motor recorta por niveles y qué alertas genera; confirmar el plan para que Inicio use esos montos. | Es la pieza técnica más distintiva: un motor de reparto determinista con estrategias secuencial y proporcional. |
+| 3 | **Plan mensual por prioridades (N1–N7)** | Simular el ingreso con un control deslizante o escenarios ("bajan los ingresos 30 %", "llega un bono"); editar lo que pide cada categoría; ver cómo el motor recorta por niveles y qué alertas genera; confirmar el plan para que Resumen use esos montos. | Es la pieza técnica más distintiva: un motor de reparto determinista con estrategias secuencial y proporcional. |
 | 4 | **Metas de ahorro** | Ver progreso, faltante, aporte requerido y riesgo; simular el aporte mensual y ver la fecha estimada; aportar o liberar dinero; crear metas nuevas que entran solas al plan. | Muestra reglas de dominio reales: un aporte es reserva, no gasto, y lo reservado nunca supera el saldo de la cuenta. |
 | 5 | **Importar cartola CSV** | Cargar la cartola de ejemplo o subir un CSV; vista previa con categoría sugerida por regla, detección de duplicados y filas con error; crear reglas nuevas y ver la vista previa actualizarse; importar con "Deshacer". | Resuelve un problema real (cargar movimientos del banco) y muestra el parser de formatos chilenos de fechas y montos. |
 
-Además: tema claro y oscuro, diseño adaptable (barra lateral en escritorio y
-barra inferior en móvil), navegación con teclado, foco visible, tabla
-alternativa del gráfico para lectores de pantalla y respeto de
+Además, la misma estructura de navegación que la app actual: menú lateral
+agrupado (Dinero, Planificación, Análisis, Ajustes), barra superior con migas y
+botón "Nuevo", buscador con Ctrl/Cmd + K y, en móvil, cajón con el menú
+completo y cuatro accesos en la barra inferior. Las secciones de la app que la
+demo no incluye (Cuentas, Presupuestos, Ingresos y compromisos, Tendencias,
+Informe mensual y Ajustes) aparecen en el menú y abren una página que lo
+explica. También: tema claro y oscuro, navegación con teclado, foco visible,
+tabla alternativa del gráfico para lectores de pantalla y respeto de
 `prefers-reduced-motion`.
 
 ## Ejecutar y publicar
@@ -41,7 +46,7 @@ navegadores no usen la versión en caché.
 
 Recorrido sugerido para mostrarla (2 minutos):
 
-1. **Inicio:** tocar un atajo frecuente, guardar y ver cómo baja "Hoy puedes gastar".
+1. **Resumen:** tocar un gasto frecuente, guardar y ver cómo baja "Hoy puedes gastar".
 2. **Plan:** pulsar "Bajan los ingresos 30 %" y ver los recortes por nivel y las alertas.
 3. **Metas:** mover el simulador de aporte de "Viaje a Japón".
 4. **Importar:** "Cargar cartola de ejemplo", crear la regla `panaderia` → Supermercado e importar.
@@ -57,7 +62,7 @@ ledger-demo/
   js/logic.js       Lógica pura: formato, reglas, motor del plan, metas, "hoy puedo gastar", lector CSV
   js/data.js        Generador de datos ficticios con semilla fija y cartola de ejemplo
   js/charts.js      Gráfico de área y anillo en SVG propio
-  js/app.js         Estado, vistas por ruta (#/inicio, #/movimientos, #/plan, #/metas, #/importar) y eventos
+  js/app.js         Estado, navegación (NAV, migas, buscador), vistas por ruta (#/inicio, #/movimientos, #/importar, #/plan, #/metas) y eventos
 ```
 
 - **Sin compilación ni dependencias.** HTML, CSS y JavaScript del navegador.
@@ -103,8 +108,9 @@ ingresos, arrastres entre meses, mínimos ni máximos por línea.
 
 ## Mantenimiento
 
-- Agregar una funcionalidad: una función `viewX(d)` en `app.js`, su entrada en
-  `ROUTES` y un enlace en `index.html`.
+- Agregar una funcionalidad: una función `viewX(d)` en `app.js` y su entrada en
+  `ROUTES`; si la sección ya está en `NAV` con `demo: false`, quitar esa marca y
+  su texto de `APP_ONLY`. El menú, las migas y el buscador salen de `NAV`.
 - Cambiar los datos: editar las listas de `data.js` (categorías, compromisos,
   gastos variables, metas). La semilla fija hace que todos los visitantes vean
   lo mismo.

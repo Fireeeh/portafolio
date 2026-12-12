@@ -198,19 +198,100 @@
       .map((g) => ({ ...g, amount: Math.round(L.median(g.amounts) / 100) * 100 }));
   }
 
+  /* ─── Iconos (copiados de app/components/ui/Icon.tsx) ──── */
+
+  const ICONS = {
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    bank: '<path d="M3 10h18L12 4z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    pie: '<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 8.5 3.7"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    trend: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    chevronDown: '<path d="M6 9l6 6 6-6"/>',
+    chevronRight: '<path d="M9 6l6 6-6 6"/>',
+    upload: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+    swap: '<path d="M7 7h13l-4-4M17 17H4l4 4"/>',
+  };
+  const icon = (name, size = 18) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+  const hydrateIcons = (root = document) =>
+    $$('[data-icon]', root).forEach((el) => { el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 18); });
+
+  /* ─── Navegación (copia de app/components/shell/nav.ts) ── */
+
+  // `demo: false` marca secciones de la app completa que la demo no incluye.
+  const NAV = [
+    { items: [{ route: 'inicio', label: 'Resumen', icon: 'home' }] },
+    { label: 'Dinero', items: [
+      { route: 'movimientos', label: 'Movimientos', icon: 'list' },
+      { route: 'cuentas', label: 'Cuentas', icon: 'bank', demo: false },
+    ] },
+    { label: 'Planificación', items: [
+      { route: 'plan', label: 'Plan del mes', icon: 'calendar' },
+      { route: 'presupuestos', label: 'Presupuestos', icon: 'pie', demo: false },
+      { route: 'compromisos', label: 'Ingresos y compromisos', icon: 'receipt', demo: false },
+      { route: 'metas', label: 'Metas', icon: 'target' },
+    ] },
+    { label: 'Análisis', items: [
+      { route: 'tendencias', label: 'Tendencias', icon: 'trend', demo: false },
+      { route: 'informe', label: 'Informe mensual', icon: 'file', demo: false },
+    ] },
+  ];
+  const SETTINGS_ITEM = { route: 'ajustes', label: 'Ajustes', icon: 'settings', demo: false };
+  const MOBILE_TABS = ['inicio', 'movimientos', 'plan', 'metas'];
+  const MOVEMENT_TABS = [{ route: 'movimientos', label: 'Lista' }, { route: 'importar', label: 'Importar cartola' }];
+  const ALL_ITEMS = [...NAV.flatMap((g) => g.items.map((item) => ({ item, group: g.label }))), { item: SETTINGS_ITEM }];
+  const navItem = (r) => ALL_ITEMS.find(({ item }) => item.route === r);
+  // Importar cartola es una pestaña de Movimientos, como en la app.
+  const activeRoute = (r) => (r === 'importar' ? 'movimientos' : r);
+
+  function navTree(r) {
+    const cur = activeRoute(r);
+    const link = (it) => `<a class="nav-link" href="#/${it.route}" ${cur === it.route ? 'aria-current="page"' : ''}>${icon(it.icon)}<span>${it.label}</span></a>`;
+    return `<nav aria-label="Principal" class="nav-tree">
+      ${NAV.map((g, i) => `<div class="nav-group" role="group" ${g.label ? `aria-labelledby="nav-g-${i}"` : ''}>
+        ${g.label ? `<div class="nav-group-label" id="nav-g-${i}">${g.label}</div>` : ''}${g.items.map(link).join('')}</div>`).join('')}
+      <div class="nav-group nav-group-end">${link(SETTINGS_ITEM)}</div></nav>`;
+  }
+
+  function renderChrome(r) {
+    const cur = activeRoute(r);
+    // El cajón repite los ids de grupo; solo el menú lateral los conserva.
+    $$('[data-slot="nav"]').forEach((el, i) => { el.innerHTML = i === 0 ? navTree(r) : navTree(r).replace(/ (id|aria-labelledby)="nav-g-\d"/g, ''); });
+    $('[data-slot="tabs"]').innerHTML = MOBILE_TABS.map((t) => {
+      const { item } = navItem(t);
+      return `<a class="shell-tab" href="#/${t}" ${cur === t ? 'aria-current="page"' : ''}>${icon(item.icon, 20)}<span>${t === 'plan' ? 'Plan' : item.label}</span></a>`;
+    }).join('');
+    const found = navItem(cur);
+    const crumbs = [...(found.group ? [found.group] : []), found.item.label, ...(r === 'importar' ? ['Importar cartola'] : [])];
+    $('[data-slot="crumbs"]').innerHTML = crumbs.map((c, i) =>
+      `<li ${i === crumbs.length - 1 ? 'aria-current="page"' : ''}>${i > 0 ? icon('chevronRight', 14) : ''}<span>${c}</span></li>`).join('');
+    return crumbs[crumbs.length - 1];
+  }
+
   /* ─── Piezas de interfaz ───────────────────────────────── */
 
   const sectionLabel = (title, right = '') => `<div class="section-label"><h2>${title}</h2>${right ? `<span class="eyebrow">${right}</span>` : ''}</div>`;
 
-  function pageHead(title, sub, actions = '') {
-    return `<header class="page-head"><div><h1 class="page-title">${title}</h1><div class="page-sub">${sub}</div></div><div class="head-actions">${actions}</div></header>`;
+  function pageHead(title, desc, actions = '') {
+    return `<header class="page-header"><div><h1 class="page-title">${title}</h1>${desc ? `<p class="page-desc">${desc}</p>` : ''}</div>${actions ? `<div class="page-actions">${actions}</div>` : ''}</header>`;
   }
 
-  const newTxBtn = `<button class="btn btn-accent" data-action="new-tx"><span aria-hidden="true">+</span> Movimiento</button>`;
+  const tabNav = (r) => `<nav aria-label="Secciones de movimientos" class="tabnav">${MOVEMENT_TABS.map((t) =>
+    `<a class="tabnav-link" href="#/${t.route}" ${t.route === r ? 'aria-current="page"' : ''}>${t.label}</a>`).join('')}</nav>`;
 
   function kpi(label, value, sub, trend, good, extra = '', delay = 0) {
     const arrow = trend ? `<span aria-hidden="true" class="${good === null ? '' : good ? 'good' : 'danger'}">${trend === 'up' ? '↗' : '↘'}</span>` : '';
-    return `<div class="kpi" style="animation-delay:${delay}s"><div class="eyebrow">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${arrow}<span>${sub}</span></div>${extra}</div>`;
+    return `<div class="kpi" style="animation-delay:${delay}s"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${arrow}<span>${sub}</span></div>${extra}</div>`;
   }
 
   function txRow(t, { showDate = true } = {}) {
@@ -225,8 +306,12 @@
     </div>`;
   }
 
-  function alertList(list) {
-    return `<div class="alerts">${list.map((a) => `<div class="alert" data-level="${a.level}"><span class="tag">${a.tag}</span><span>${esc(a.text)}</span></div>`).join('')}</div>`;
+  /** Alertas del plan en una tarjeta con encabezado; en Resumen enlaza a Plan y muestra las 3 primeras. */
+  function alertList(list, { summary = false } = {}) {
+    const shown = summary ? list.slice(0, 3) : list;
+    const link = summary ? `<a href="#/plan">${list.length > 3 ? `Ver las ${list.length} en Plan →` : 'Ver en Plan →'}</a>` : '';
+    return `<section class="alerts-card" aria-label="Alertas"><div class="alerts-head"><span class="eyebrow">Alertas del plan · ${list.length}</span>${link}</div>
+      <ul>${shown.map((a) => `<li><span class="alert-dot" data-level="${a.level}" aria-hidden="true"></span><span><span class="sr-only">${a.tag}: </span>${esc(a.text)}</span></li>`).join('')}</ul></section>`;
   }
 
   /* ─── Vista: Inicio ────────────────────────────────────── */
@@ -270,8 +355,21 @@
         </dl></section>`;
     }
 
-    const chips = d.shortcuts.length ? `<div class="shortcuts" aria-label="Gastos frecuentes"><span class="eyebrow" style="margin-right:8px">Frecuentes</span>
-      ${d.shortcuts.map((s, i) => `<button class="chip" data-action="shortcut" data-i="${i}">${esc(s.description)} <span class="num">${money(s.amount)}</span></button>`).join('')}</div>` : '';
+    const chips = d.shortcuts.length ? `<section class="shortcuts" aria-label="Gastos frecuentes"><div class="shortcuts-label">Gastos frecuentes</div>
+      <ul>${d.shortcuts.map((s, i) => `<li><button class="btn btn-sm" data-action="shortcut" data-i="${i}" aria-label="Registrar ${esc(s.description)}, ${money(s.amount)}">${esc(s.description)} <span class="num">${money(s.amount)}</span></button></li>`).join('')}</ul></section>` : '';
+
+    // Mis cuentas: saldo, movimientos y, en la de ahorro, lo reservado en metas y lo libre.
+    const accColors = { 1: 'var(--slate)', 2: 'var(--green)', 3: 'var(--amber)' };
+    const accounts = `<section class="section fade-up" style="animation-delay:.25s">
+      ${sectionLabel('Mis cuentas', `${d.accounts.length} cuentas`)}
+      <div class="acc-grid">${d.accounts.map((a) => {
+        const n = state.transactions.filter((t) => t.accountId === a.id).length;
+        const reserved = a.id === d.savings.id ? d.reserved : 0;
+        return `<div class="acc-cell"><div class="acc-name"><i style="background:${accColors[a.id] || 'var(--taupe)'}"></i>${esc(a.name)}</div>
+          <div class="num ${a.balance < 0 ? 'danger' : ''}">${money(a.balance)}</div>
+          <div class="acc-meta">${n} movimiento${n === 1 ? '' : 's'}</div>
+          ${reserved > 0 ? `<div class="acc-meta" style="margin-top:4px">Reservado ${money(reserved)} · libre ${money(a.balance - reserved)}</div>` : ''}</div>`;
+      }).join('')}</div></section>`;
 
     const cats = [...d.spendByCat.entries()].map(([id, value]) => ({ c: cat(id), value })).filter((x) => x.c).sort((a, b) => b.value - a.value);
     const totalSpend = cats.reduce((s, x) => s + x.value, 0);
@@ -295,16 +393,16 @@
     }).join('');
 
     const recent = state.transactions.slice(0, 8);
-    const sub = `Finanzas personales · ${L.monthLabel(d.cur)}`;
-    return `${pageHead('Ledger<span class="accent-dot">.</span>', sub, newTxBtn)}
+    return `${pageHead('Resumen', `Así va tu mes · ${L.monthLabel(d.cur)}`)}
       ${kpis}
       ${allowance}
       ${chips}
-      ${alertList(d.alerts.slice(0, 3))}
+      ${alertList(d.alerts, { summary: true })}
+      ${accounts}
       <div class="main-grid">
         <div>
-          <section class="section fade-up" style="animation-delay:.2s">
-            ${sectionLabel('Flujo de caja', '<a class="btn btn-sm" href="#/movimientos">Movimientos</a>')}
+          <section class="section fade-up" style="animation-delay:.3s">
+            ${sectionLabel('Flujo de caja', '<a class="btn btn-sm" href="#/tendencias">Ver tendencias</a>')}
             <div class="legend"><span><i style="background:var(--green)"></i>Ingresos</span><span><i style="background:var(--terracotta)"></i>Gastos</span></div>
             <div class="chart-wrap" id="area" style="height:260px"></div>
           </section>
@@ -365,7 +463,8 @@
     const months = [0, 1, 2, 3, 4, 5].map((b) => L.shiftMonthKey(d.cur, -b));
     const f = ui.tx;
     const opt = (v, label, sel) => `<option value="${v}" ${String(sel) === String(v) ? 'selected' : ''}>${esc(label)}</option>`;
-    return `${pageHead('Movimientos', 'Registro, búsqueda y edición', newTxBtn)}
+    return `${pageHead('Movimientos', f.month ? L.monthLabel(f.month) : 'Últimos 6 meses')}
+      ${tabNav('movimientos')}
       <div class="filters">
         <label><span class="field-label">Buscar</span><input type="search" data-filter="q" value="${esc(f.q)}" placeholder="Descripción, p. ej. farmacia"></label>
         <label><span class="field-label">Tipo</span><select data-filter="type">${opt('todos', 'Todos', f.type)}${opt('gastos', 'Gastos', f.type)}${opt('ingresos', 'Ingresos', f.type)}</select></label>
@@ -426,7 +525,7 @@
     const max = Math.max(2500000, p.received * 1.6);
     const status = p.confirmed ? (p.dirty ? 'Confirmado · hay cambios sin confirmar' : `Confirmado el ${L.dateLabel(p.confirmed.at)}`) : 'Plan sugerido, sin confirmar';
     return `${pageHead('Plan del mes', `${L.monthLabel(d.cur)} · <span id="plan-status">${status}</span>`, `<button class="btn btn-primary" data-action="confirm-plan">Confirmar plan</button>`)}
-      <p class="muted" style="max-width:720px;font-size:14px;line-height:1.6;margin:-24px 0 32px">
+      <p class="lead">
         El motor reparte lo disponible por prioridad: primero compromisos y gastos esenciales, después metas y opcionales.
         Si no alcanza, los niveles secuenciales cubren línea por línea y los proporcionales reparten según lo que pide cada línea.
         Mueve el ingreso o edita el monto de una categoría y mira cómo se reacomoda todo.</p>
@@ -491,8 +590,8 @@
           ${g.balance > 0 ? `<button class="btn btn-sm" data-action="withdraw" data-id="${g.id}">Liberar</button>` : ''}</div>
       </article>`;
     }).join('');
-    return `${pageHead('Metas de ahorro', `Reservado ${money(d.reserved)} · libre en Cuenta de ahorro ${money(free)}`, '<button class="btn btn-accent" data-action="new-goal"><span aria-hidden="true">+</span> Nueva meta</button>')}
-      <p class="muted" style="max-width:720px;font-size:14px;line-height:1.6;margin:-24px 0 32px">
+    return `${pageHead('Metas', `Reservado ${money(d.reserved)} · libre en Cuenta de ahorro ${money(free)}`, `<button class="btn btn-primary" data-action="new-goal">${icon('plus', 16)} Nueva meta</button>`)}
+      <p class="lead">
         Un aporte es una reserva, no un gasto: el dinero sigue en la cuenta de ahorro, apartado para la meta. Lo reservado nunca puede superar el saldo de la cuenta.
         El aporte requerido entra solo al plan del mes según la prioridad de cada meta.</p>
       <div class="goal-grid">${cards}</div>`;
@@ -501,7 +600,7 @@
   /* ─── Vista: Importar ──────────────────────────────────── */
 
   function importPreview() {
-    if (ui.importError) return `<div class="alert" data-level="critica" style="margin-top:24px"><span class="tag">Error</span><span>${esc(ui.importError)}</span></div>`;
+    if (ui.importError) return `<div class="import-error" role="alert"><strong>Error:</strong> ${esc(ui.importError)}</div>`;
     const rows = ui.importRows;
     if (!rows) return '';
     const ok = rows.filter((r) => r.include);
@@ -534,7 +633,8 @@
   function viewImportar() {
     const rules = state.rules.map((r, i) => `<div class="rule-row"><span>contiene «<strong>${esc(r.pattern)}</strong>»</span><span class="muted">→ ${esc(cat(r.categoryId)?.name || '—')}</span>
       <button class="tx-del" style="opacity:1" data-action="del-rule" data-i="${i}" aria-label="Eliminar regla ${esc(r.pattern)}">×</button></div>`).join('');
-    return `${pageHead('Importar cartola', 'CSV del banco · se procesa solo en este navegador')}
+    return `${pageHead('Movimientos', 'Importa la cartola de tu banco (CSV), revisa y confirma. Se procesa solo en este navegador.')}
+      ${tabNav('importar')}
       <div class="import-grid">
         <section>
           <div class="steps muted" style="font-size:13px"><span>1. Pega o sube el CSV</span><span>2. Revisa categorías y duplicados</span><span>3. Importa</span></div>
@@ -550,7 +650,7 @@
         </section>
         <aside>
           ${sectionLabel('Reglas de categoría')}
-          <p class="muted" style="font-size:13px;line-height:1.6;margin-top:-12px">Si la descripción contiene el texto, se sugiere la categoría. Se compara sin mayúsculas ni tildes y gana la primera regla. También se usan al registrar un movimiento a mano.</p>
+          <p class="muted" style="font-size:13px;line-height:1.6;margin-top:-4px">Si la descripción contiene el texto, se sugiere la categoría. Se compara sin mayúsculas ni tildes y gana la primera regla. También se usan al registrar un movimiento a mano.</p>
           <div style="border-top:1px solid var(--hairline)">${rules}</div>
           <form class="rule-form" data-form="rule" novalidate>
             <label><span class="field-label">Si contiene</span><input name="pattern" maxlength="60" placeholder="p. ej. panaderia" autocomplete="off"></label>
@@ -564,10 +664,32 @@
 
   /* ─── Render y navegación ──────────────────────────────── */
 
+  /* ─── Vista: secciones solo de la app completa ─────────── */
+
+  const APP_ONLY = {
+    cuentas: 'Saldo de cada cuenta, lo reservado en metas y lo libre, con los movimientos de cada una.',
+    presupuestos: 'Monto mensual por categoría de gasto, con lo gastado este mes como referencia. El plan del mes los usa.',
+    compromisos: 'Lo que esperas recibir y lo que ya sabes que vas a pagar cada mes.',
+    tendencias: 'Histórico de ingresos, gastos y ahorro por mes, año y categoría.',
+    informe: 'Resumen de un mes, listo para imprimir o guardar en PDF.',
+    ajustes: 'Preferencias de la app, categorías y reglas, tu perfil y tus datos.',
+  };
+  function viewAppOnly(r) {
+    const { item } = navItem(r);
+    const inDemo = ALL_ITEMS.filter(({ item: it }) => it.demo !== false).map(({ item: it }) => `<li><a href="#/${it.route}">${it.label}</a></li>`).join('');
+    return `${pageHead(item.label, APP_ONLY[r])}
+      <div class="card app-only">
+        <p>Esta sección es parte de la aplicación completa, que trabaja con datos reales en su propia base de datos. La demo no la incluye para no exponer nada de ese sistema.</p>
+        <p>En la demo puedes probar:</p>
+        <ul>${inDemo}<li><a href="#/importar">Importar cartola</a></li></ul>
+        <a class="btn" href="#/inicio">Volver al resumen</a>
+      </div>`;
+  }
+
   const ROUTES = { inicio: viewInicio, movimientos: viewMovimientos, plan: viewPlan, metas: viewMetas, importar: viewImportar };
   const route = () => {
     const r = (location.hash.replace(/^#\/?/, '') || 'inicio').split('?')[0];
-    return ROUTES[r] ? r : 'inicio';
+    return ROUTES[r] || APP_ONLY[r] ? r : 'inicio';
   };
 
   let current = null;
@@ -575,12 +697,11 @@
     const r = route();
     const d = derive();
     const y = window.scrollY;
-    $('#view').innerHTML = `<div class="pad"><div class="wrap">${ROUTES[r](d)}
-      <footer class="page-foot"><span>Demo de portafolio · datos ficticios · ${state.transactions.length} movimientos en este navegador</span><span class="display" style="font-style:italic">Ledger — un libro, una vida</span></footer></div></div>`;
-    $$('[data-nav]').forEach((a) => (a.dataset.nav === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $('#view').innerHTML = `<div class="page">${ROUTES[r] ? ROUTES[r](d) : viewAppOnly(r)}</div>`;
+    const title = renderChrome(r);
     if (r === 'inicio') drawArea(d);
     if (r !== current) {
-      document.title = `${r === 'inicio' ? 'Inicio' : r[0].toUpperCase() + r.slice(1)} · Ledger demo`;
+      document.title = `${title} · Ledger demo`;
       window.scrollTo(0, 0);
       if (current !== null) $('#view').focus({ preventScroll: true });
       current = r;
@@ -632,7 +753,7 @@
     if (first) first.focus();
   }
   const closeModal = () => { if (dialog().open) dialog().close(); };
-  const modalHead = (title) => `<div class="modal-head"><h2>${title}</h2><button type="button" class="modal-close" data-action="close-modal" aria-label="Cerrar">×</button></div>`;
+  const modalHead = (title) => `<div class="modal-head"><h2>${title}</h2><button type="button" class="icon-btn modal-close" data-action="close-modal" aria-label="Cerrar">${icon('x', 20)}</button></div>`;
   const setErr = (form, name, msg) => { const e = form.querySelector(`[data-err="${name}"]`); if (e) e.textContent = msg || ''; };
 
   function categoryOptions(kind, selected) {
@@ -640,9 +761,9 @@
       .map((c) => `<option value="${c.id}" ${Number(selected) === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}`;
   }
 
-  function txModal({ editing = null, preset = null } = {}) {
+  function txModal({ editing = null, preset = null, initialKind = 'gasto' } = {}) {
     const t = editing;
-    const kind = t ? (t.amount > 0 ? 'ingreso' : 'gasto') : 'gasto';
+    const kind = t ? (t.amount > 0 ? 'ingreso' : 'gasto') : initialKind;
     const amount = t ? Math.abs(t.amount) : preset ? preset.amount : '';
     const desc = t ? t.description : preset ? preset.description : '';
     const catId = t ? t.categoryId : preset ? preset.categoryId : '';
@@ -825,10 +946,73 @@
     });
   }
 
+  /* ─── Menú "Nuevo", cajón y buscador (Ctrl K) ──────────── */
+
+  const menuBtn = () => $('[data-action="new-menu"]');
+  function closeMenu() {
+    $('#new-menu').hidden = true;
+    menuBtn().setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu() {
+    const open = $('#new-menu').hidden;
+    $('#new-menu').hidden = !open;
+    menuBtn().setAttribute('aria-expanded', String(open));
+    if (open) $('#new-menu .menu-item').focus();
+  }
+
+  const drawer = () => $('#drawer');
+  const palette = () => $('#palette');
+
+  function commands() {
+    const go = (r) => () => { location.hash = `#/${r}`; };
+    return [
+      ...NAV.flatMap((g) => g.items.map((it) => ({ label: g.label ? `${it.label} · ${g.label}` : it.label, group: 'Ir a', icon: it.icon, run: go(it.route) }))),
+      { label: 'Ajustes', group: 'Ir a', icon: 'settings', run: go('ajustes') },
+      { label: 'Nuevo gasto', group: 'Acciones', icon: 'minus', run: () => txModal({ initialKind: 'gasto' }) },
+      { label: 'Nuevo ingreso', group: 'Acciones', icon: 'plus', run: () => txModal({ initialKind: 'ingreso' }) },
+      { label: 'Importar cartola', group: 'Acciones', icon: 'upload', run: go('importar') },
+      { label: 'Cambiar tema', group: 'Acciones', icon: 'swap', run: () => actions.theme() },
+    ];
+  }
+  const pal = { list: [], sel: 0 };
+  function renderPalette() {
+    const q = L.normalizeText($('#palette-input').value);
+    pal.list = commands().filter((c) => !q || L.normalizeText(c.label).includes(q));
+    pal.sel = Math.min(pal.sel, Math.max(0, pal.list.length - 1));
+    let html = '';
+    let group = null;
+    pal.list.forEach((c, i) => {
+      if (c.group !== group) { html += `<li class="palette-group" role="presentation">${c.group}</li>`; group = c.group; }
+      html += `<li class="palette-option" role="option" id="pal-${i}" data-pal="${i}" aria-selected="${i === pal.sel}">${icon(c.icon)}<span>${esc(c.label)}</span></li>`;
+    });
+    $('#palette-list').innerHTML = html || '<li class="palette-empty" role="presentation">Sin resultados.</li>';
+    $('#palette-input').setAttribute('aria-activedescendant', pal.list.length ? `pal-${pal.sel}` : '');
+    $(`#pal-${pal.sel}`)?.scrollIntoView({ block: 'nearest' });
+  }
+  function openPalette() {
+    closeMenu();
+    if (drawer().open) drawer().close();
+    $('#palette-input').value = '';
+    pal.sel = 0;
+    renderPalette();
+    if (!palette().open) palette().showModal();
+    $('#palette-input').focus();
+  }
+  function runCommand(i) {
+    const c = pal.list[i];
+    if (!c) return;
+    palette().close();
+    c.run();
+  }
+
   /* ─── Eventos ──────────────────────────────────────────── */
 
   const actions = {
-    'new-tx': () => txModal(),
+    'new-menu': () => toggleMenu(),
+    palette: () => openPalette(),
+    drawer: () => drawer().showModal(),
+    'drawer-close': () => drawer().close(),
+    'new-tx': (el) => { closeMenu(); txModal({ initialKind: el.dataset.kind === 'ingreso' ? 'ingreso' : 'gasto' }); },
     'edit-tx': (el) => txModal({ editing: state.transactions.find((t) => t.id === Number(el.dataset.id)) }),
     'del-tx': (el) => deleteTx(Number(el.dataset.id)),
     'close-modal': () => closeModal(),
@@ -882,11 +1066,37 @@
   };
 
   document.addEventListener('click', (e) => {
+    if (!e.target.closest('.menu')) closeMenu();
+    const opt = e.target.closest('[data-pal]');
+    if (opt) { runCommand(Number(opt.dataset.pal)); return; }
     const el = e.target.closest('[data-action]');
     if (!el) return;
     const fn = actions[el.dataset.action];
     if (fn) { e.preventDefault(); fn(el); }
   });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (palette().open) palette().close(); else openPalette();
+    } else if (e.key === 'Escape' && !$('#new-menu').hidden) {
+      closeMenu();
+      menuBtn().focus();
+    } else if (e.target.id === 'palette-input') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const n = pal.list.length;
+        if (n) pal.sel = (pal.sel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
+        renderPalette();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        runCommand(pal.sel);
+      }
+    }
+  });
+  $('#palette-input').addEventListener('input', () => { pal.sel = 0; renderPalette(); });
+  palette().addEventListener('click', (e) => { if (e.target === palette()) palette().close(); });
+  drawer().addEventListener('click', (e) => { if (e.target === drawer() || e.target.closest('a[href^="#/"]')) drawer().close(); });
 
   document.addEventListener('submit', (e) => {
     const form = e.target;
@@ -982,7 +1192,7 @@
 
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawArea(), 150); });
-  window.addEventListener('hashchange', () => { closeModal(); render(); });
+  window.addEventListener('hashchange', () => { closeModal(); closeMenu(); render(); });
 
   /* ─── Tema ─────────────────────────────────────────────── */
 
@@ -993,6 +1203,7 @@
   }
   setTheme(document.documentElement.dataset.theme || 'light');
 
+  hydrateIcons();
   save();
   render();
 })();
