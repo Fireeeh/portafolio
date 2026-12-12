@@ -37,7 +37,7 @@
   const ACCOUNTS = [
     { id: 1, name: 'Cuenta corriente', initial: 620000 },
     { id: 2, name: 'Cuenta de ahorro', initial: 2900000 },
-    { id: 3, name: 'Efectivo', initial: 45000 },
+    { id: 3, name: 'Efectivo', initial: 600000 }, // cubre 6 meses de feria y minimarket en efectivo
   ];
 
   /** Compromisos fijos: N1 esenciales, N4 opcionales. */
